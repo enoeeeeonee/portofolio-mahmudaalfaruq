@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Karya — Profil Pribadi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+      line-height: 1.65;
+    }
+
+    .wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Navigasi atas */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e7e5e4;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #000000;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: #44403c;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #000000;
+    }
+
+    /* Bagian pembuka */
+    .intro {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    @media (max-width: 720px) {
+      .intro {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #ccfbf1;
+      color: #000000;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: #0c0a09;
+      margin-bottom: 14px;
+    }
+
+    .intro p {
+      color: #57534e;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-utama {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-utama:hover {
+      background-color: #000000;
+    }
+
+    .btn-kedua {
+      border: 1px solid #d6d3d1;
+      background-color: #ffffff;
+      color: #292524;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .btn-kedua:hover {
+      background-color: #f5f5f4;
+    }
+
+    .profil-box {
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .profil-box img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: #e7e5e4;
+      margin-bottom: 12px;
+    }
+
+    .profil-box h2 {
+      font-size: 1.05rem;
+      color: #1c1917;
+    }
+
+    .profil-box span {
+      font-size: 0.88rem;
+      color: #78716c;
+    }
+
+    /* Judul tiap bagian */
+    section {
+      margin-bottom: 64px;
+    }
+
+    .judul-bagian {
+      font-size: 1.4rem;
+      color: #0c0a09;
+      margin-bottom: 8px;
+    }
+
+    .subjudul-bagian {
+      color: #78716c;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* Grid kartu */
+    .grid-dua {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-tiga {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .kartu {
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .kartu h3 {
+      font-size: 1.05rem;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .kartu p {
+      font-size: 0.94rem;
+      color: #57534e;
+    }
+
+    .bingkai-preview {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      background-color: #f5f5f4;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: #44403c;
+    }
+
+    .daftar-target {
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .daftar-target ul {
+      padding-left: 20px;
+      color: #44403c;
+    }
+
+    .daftar-target li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid #e7e5e4;
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #78716c;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="#" class="brand">Mahmuda al faruq</a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#minat">Minat</a>
+        <a href="#karya">Karya</a>
+        <a href="#target">Target</a>
+      </nav>
+    </header>
+
+    <div class="intro">
+      <div>
+        <span class="tag">Pengembangan &amp; Eksperimen</span>
+        <h1>Ruang kecil untuk belajar membuat web dan berbagi ide.</h1>
+        <p>
+          Halo, saya <strong>Mahmuda al faruq</strong>. Halaman ini saya buat untuk merangkum hal-hal baru yang sedang saya pelajari, latihan koding, dan membuat wibesite.
+        </p>
+        <div class="btn-group">
+          <a href="#karya" class="btn-utama">Lihat Latihan &amp; Karya</a>
+          <a href="#target" class="btn-kedua">Target Bulan Ini</a>
+        </div>
+      </div>
+
+      <div class="profil-box">
+        <img src="sya2.jpeg" alt="Foto Profil" onerror="this.src='https://via.placeholder.com/260x210?text=Foto+Kamu'">
+        <h2>Mahmuda al faruq</h2>
+        <span>Binjai</span>
+      </div>
+    </div>
+
+    <section id="tentang">
+      <h2 class="judul-bagian">Tentang Saya</h2>
+      <p class="subjudul-bagian">Cerita singkat tentang proses belajar dan apa yang sedang dikejar.</p>
+      <div class="kartu">
+        <p>
+          Saya mulai membuat wibesite saat menduduki kelas 1 smk, dan saya tertarik untuk mengembangkan dan mengasah skill saya dalam bidang teknologi .
+        </p>
+      </div>
+    </section>
+
+    <section id="minat">
+      <h2 class="judul-bagian">Hal yang Sedang Saya Pelajari</h2>
+      <p class="subjudul-bagian">Topik utama yang sedang sering saya baca dan praktikkan.</p>
+      <div class="grid-tiga">
+        <div class="kartu">
+          <h3>Dasar HTML</h3>
+          <p>Menyusun kerangka halaman, judul, paragraf, daftar, tautan, dan gambar agar terstruktur jelas.</p>
+        </div>
+        <div class="kartu">
+          <h3>Dasar CSS</h3>
+          <p>Mengatur warna, ukuran huruf, jarak antar elemen, serta tampilan agar nyaman dilihat di HP maupun komputer.</p>
+        </div>
+        <div class="kartu">
+          <h3>Publikasi Web</h3>
+          <p>Belajar menyimpan file proyek di repositori dan mengunggahnya agar bisa dibuka lewat tautan online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="karya">
+      <h2 class="judul-bagian">Latihan &amp; Ide Proyek</h2>
+      <p class="subjudul-bagian">Beberapa contoh halaman atau ide mini yang sedang dirancang.</p>
+      <div class="grid-dua">
+        <div class="kartu">
+          <div class="bingkai-preview">
+            <strong>Preview Mini:</strong> Halaman Biodata &amp; Hobi (Versi 1.0)
+          </div>
+          <h3>Halaman Profil Pertama</h3>
+          <p>Latihan pertama membuat halaman perkenalan diri dengan kartu informasi dan tombol navigasi sederhana.</p>
+        </div>
+        <div class="kartu">
+          <div class="bingkai-preview">
+            <strong>Preview Mini:</strong> Daftar Rekomendasi Buku / Film / Lagu
+          </div>
+          <h3>Koleksi Rekomendasi Pribadi</h3>
+          <p>Ide halaman untuk mengumpulkan daftar tontonan, bacaan, atau alat bantu belajar favorit dalam bentuk kartu.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="kartu">
+  <img src="coding.jpg" alt="Pratinjau Proyek 1" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 12px;">
+  <h3>Gambar</h3>
+  <p>Saya mengambil foto ini dari beberapa sumber, dan ini mencerminkan bahasa pemograman yang saya buat.</p>
+</div>
+
+    <section id="target">
+      <h2 class="judul-bagian">Target Belajar</h2>
+      <p class="subjudul-bagian">Langkah kecil yang ingin diselesaikan satu per satu.</p>
+      <div class="daftar-target">
+        <ul>
+          <li>Menyelesaikan halaman profil versi pertama dan mengunggahnya ke internet.</li>
+          <li>Mempelajari cara membagi kode menjadi beberapa file agar lebih rapi.</li>
+          <li>Mengasah skill pemograman saya seperti Javascrip,HTML,Python,CSS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Ruang ilmu dan belajar mahmuda al faruq
+    </footer>
+  </div>
+</body>
+</html>
